@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.rapi.notesappai.data.model.Note
 
@@ -77,7 +78,8 @@ fun NotesContent(
         modifier = Modifier
             .fillMaxSize()
             .padding(paddingValues)
-            .padding(16.dp),
+            .padding(16.dp)
+            .testTag(TestTags.NOTES_LIST),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
@@ -104,7 +106,7 @@ fun NotesContent(
                         value = uiState.titleInput,
                         onValueChange = viewModel::onTitleChanged,
                         label = { Text("Judul") },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag(TestTags.TITLE_INPUT),
                         singleLine = true
                     )
 
@@ -112,13 +114,13 @@ fun NotesContent(
                         value = uiState.contentInput,
                         onValueChange = viewModel::onContentChanged,
                         label = { Text("Isi Catatan") },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag(TestTags.CONTENT_INPUT),
                         minLines = 3
                     )
 
                     Button(
                         onClick = viewModel::addNote,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth().testTag(TestTags.ADD_BUTTON)
                     ) {
                         Text("Simpan Catatan")
                     }
@@ -209,7 +211,8 @@ fun FavoritesContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues),
+                .padding(paddingValues)
+                .testTag(TestTags.EMPTY_STATE),
             contentAlignment = Alignment.Center
         ) {
             Text("Belum ada catatan favorit ❤️")
@@ -364,7 +367,7 @@ fun NoteItem(
     viewModel: NotesViewModel
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.NOTE_ITEM)
     ) {
         Column(
             modifier = Modifier.padding(12.dp),
@@ -384,7 +387,8 @@ fun NoteItem(
                 IconButton(
                     onClick = {
                         viewModel.deleteNote(note)
-                    }
+                    },
+                    modifier = Modifier.testTag(TestTags.DELETE_BUTTON)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Delete,

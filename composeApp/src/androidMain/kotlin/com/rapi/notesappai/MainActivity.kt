@@ -12,13 +12,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            val database = remember {
-                getRoomDatabase(getDatabaseBuilder(applicationContext))
-            }
-            App(
-                geminiApiKey = BuildConfig.GEMINI_API_KEY,
-                database = database
-            )
+            App()
         }
     }
 }

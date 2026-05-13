@@ -14,26 +14,13 @@ import com.rapi.notesappai.data.repository.NotesRepositoryImpl
 import com.rapi.notesappai.presentation.NotesScreen
 import com.rapi.notesappai.presentation.NotesViewModel
 import com.rapi.notesappai.presentation.ThemeMode
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.annotation.KoinExperimentalAPI
 
+@OptIn(KoinExperimentalAPI::class)
 @Composable
-fun App(
-    geminiApiKey: String,
-    database: NoteDatabase
-) {
-    val viewModel = remember {
-        val geminiService = GeminiService(
-            apiKey = geminiApiKey
-        )
-
-        val notesRepository = NotesRepositoryImpl(
-            geminiService = geminiService,
-            noteDao = database.noteDao()
-        )
-
-        NotesViewModel(
-            repository = notesRepository
-        )
-    }
+fun App() {
+    val viewModel: NotesViewModel = koinViewModel()
 
     val uiState by viewModel.uiState.collectAsState()
     
