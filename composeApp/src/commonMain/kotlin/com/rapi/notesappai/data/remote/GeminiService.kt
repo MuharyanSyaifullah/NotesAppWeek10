@@ -39,11 +39,11 @@ class GeminiService(
     }
 
     private val baseUrl = "https://generativelanguage.googleapis.com/v1beta"
-    private val model = "gemini-2.5-flash"
+    private val model = "gemini-1.5-flash"
 
     suspend fun generateContent(prompt: String): Result<String> {
         return try {
-            if (apiKey.isBlank() || !apiKey.startsWith("AIza")) {
+            if (apiKey.isBlank()) {
                 return Result.failure(
                     Exception("Gemini API key tidak valid atau belum terbaca dari BuildConfig.")
                 )
